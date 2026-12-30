@@ -1,0 +1,55 @@
+/* Independent authentication shell, shared by design preview and React integration. */
+.mk-auth-shell{--mk-auth-ink:#2a243a;--mk-auth-purple:#6651a3;--mk-auth-muted:#6c647a;--mk-auth-serif:'Playfair Display',Georgia,serif;--mk-auth-sans:'DM Sans',Inter,Arial,sans-serif;display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);width:100%;min-height:100vh;min-height:100dvh;background:#faf8fc;color:var(--mk-auth-ink);font:16px/1.6 var(--mk-auth-sans);text-align:left}
+.mk-auth-shell *{box-sizing:border-box}
+.mk-auth-shell a{color:inherit;text-decoration:none}
+.mk-auth-shell button,.mk-auth-shell input{font-family:var(--mk-auth-sans)}
+.mk-auth-shell a:focus-visible,.mk-auth-shell button:focus-visible,.mk-auth-shell input:focus-visible{outline:3px solid #a18ad5;outline-offset:3px}
+.mk-auth-story{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden;padding:43px 46px;background:#4c3f65;color:white}
+.mk-auth-story>img,.mk-auth-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:66% center}
+.mk-auth-overlay{z-index:-1;background:linear-gradient(180deg,rgba(43,30,58,.53) 0%,rgba(40,27,49,.07) 35%,rgba(35,25,43,.25) 55%,rgba(32,23,42,.83) 100%)}
+.mk-auth-brand{display:inline-flex;align-items:center;gap:12px;font:600 26px/1.15 var(--mk-auth-serif);color:#fff!important;align-self:flex-start;background:none;border:none;cursor:pointer;padding:0;text-align:left}
+.mk-auth-mark{display:inline-grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:50%;background:#f0e7f9;color:#745bb1;font:26px/1 var(--mk-auth-sans)}
+.mk-auth-brand small{display:block;font:500 12px/1.4 var(--mk-auth-sans);color:#f2dfef;margin-top:3px}
+.mk-auth-story-content{max-width:530px;padding:130px 0 0}
+.mk-auth-story-line{font-size:12px;letter-spacing:.12em;font-weight:700;color:#f3d8ee}
+.mk-auth-story-content h1{font:500 clamp(47px,5vw,75px)/1.08 var(--mk-auth-serif);letter-spacing:-.04em;color:#fff;margin:15px 0 20px}
+.mk-auth-story-content h1 em{font-weight:500;color:#f2d8f0}
+.mk-auth-story-content p{font-size:18px;line-height:1.6;color:#f4ecf4;max-width:420px;margin:0}
+.mk-auth-story-credit{display:inline-block;border-top:1px solid #ffffff50;font-size:13px;color:#f6ecf3;margin-top:33px;padding-top:19px}
+.mk-auth-main{min-width:0;display:flex;flex-direction:column;position:relative;padding:35px 42px 23px;background:radial-gradient(ellipse at 95% 5%,#ede5f8 0,transparent 46%),radial-gradient(ellipse at 10% 95%,#edf4ee 0,transparent 48%),#faf8fc}
+.mk-auth-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#756983;font-size:12px}
+.mk-auth-backlink{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #dfd7eb;border-radius:9px;font:600 13px/1.4 var(--mk-auth-sans);color:#5f4c94!important;background:#fff9;white-space:nowrap;cursor:pointer}
+.mk-auth-backlink:hover{background:#f0e9fa}
+.mk-auth-content{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0;min-width:0}
+.mk-auth-card{background:#fff;width:min(100%,465px);padding:33px 34px 30px;border:1px solid #e9e2ef;border-radius:22px;box-shadow:0 18px 55px #4c376017}
+.mk-auth-form-brand{display:flex;align-items:center;gap:9px;font:600 22px/1.2 var(--mk-auth-serif);color:#5c4699;margin-bottom:24px}
+.mk-auth-form-brand .mk-auth-mark{width:32px;height:32px;flex-basis:32px;font-size:22px}
+.mk-auth-mode-tabs{display:flex;gap:5px;border:1px solid #eae3f1;background:#f7f4fa;padding:4px;border-radius:11px;margin-bottom:24px}
+.mk-auth-mode-tabs a,.mk-auth-mode-tabs button{flex:1;text-align:center;font:600 14px/1.4 var(--mk-auth-sans);padding:9px 10px;background:none;border:0;color:#776a88;cursor:pointer;border-radius:8px}
+.mk-auth-mode-tabs [aria-current="page"]{background:#fff;color:#5a478b;box-shadow:0 2px 7px #4c376014}
+.mk-auth-preview h2,.mk-auth-existing :is(h1,h2){margin:0 0 7px!important;font:600 33px/1.19 var(--mk-auth-serif)!important;letter-spacing:-.03em;color:#2a243b!important;line-height:1.2!important}
+.mk-auth-subtitle{font-size:15px;color:#726981;margin:0 0 23px;line-height:1.6}
+.mk-auth-field{margin-bottom:16px}
+.mk-auth-field label{display:block;font-size:14px;font-weight:600;color:#544b69;margin-bottom:5px}
+.mk-auth-preview-input,.mk-auth-existing input:not([type=checkbox]):not([type=radio]){width:100%;height:49px;border:1px solid #ded6ea!important;border-radius:10px!important;background:#faf8fc!important;padding:12px 14px!important;color:#372d4e!important;font:400 15px/1.45 var(--mk-auth-sans)!important;box-shadow:none!important;display:block;box-sizing:border-box}
+.mk-auth-preview-input{color:#94899f!important;cursor:default}
+.mk-auth-existing input:not([type=checkbox]):not([type=radio]):focus{border-color:#927cc7!important;outline:2px solid #d6c9ef!important;outline-offset:0}
+.mk-auth-forgot{display:flex;justify-content:flex-end;margin:-2px 0 16px}
+.mk-auth-forgot a,.mk-auth-switch a{font-size:14px;color:#6b53a7!important;font-weight:700}
+.mk-auth-primary,.mk-auth-existing button[type=submit],.mk-auth-existing form button:not([type=button]){display:flex!important;align-items:center;justify-content:center;min-height:49px;width:100%;padding:12px 15px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#7864b8,#5e499e)!important;color:#fff!important;font:700 15px/1.4 var(--mk-auth-sans)!important;box-shadow:0 8px 20px #6651a326;cursor:pointer}
+.mk-auth-primary:hover,.mk-auth-existing button[type=submit]:hover{background:linear-gradient(135deg,#6f5bad,#56428e)!important}
+.mk-auth-switch{text-align:center;margin:18px 0 0;color:#756a84;font-size:14px}
+.mk-auth-preview-note{border-top:1px solid #eee9f1;margin-top:20px;padding-top:14px;font-size:12px;line-height:1.55;color:#796d87}
+.mk-auth-bottom{font:400 12px/1.5 var(--mk-auth-sans);color:#796f85;text-align:center;margin:0}
+.mk-auth-existing{min-width:0}
+/* Preserve every original auth component and override only presentation within the new shell. */
+.mk-auth-existing > :is(div,main,section),.mk-auth-existing :is(.auth-wrapper,.auth-page,.auth-container,.auth-card,.auth-wrap,.auth-screen,.login-card,.signup-card,.forgot-card,.auth-box,.auth-layout,.auth-panel){min-height:0!important;height:auto!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;display:block!important}
+.mk-auth-existing :is(form){width:100%;margin-top:17px}
+.mk-auth-existing :is(label){display:block;font:600 14px/1.45 var(--mk-auth-sans)!important;color:#544b69!important;margin-bottom:5px}
+.mk-auth-existing :is(p){font:400 14px/1.6 var(--mk-auth-sans);color:#746980}
+.mk-auth-existing :is(h1,h2)+p{font-size:15px;margin-bottom:23px}
+.mk-auth-existing :is(.auth-brand,.auth-logo,.auth-title-logo){display:none!important}
+.mk-auth-existing a,.mk-auth-existing :is(.auth-link,.link-btn,.text-link){font-weight:700;color:#6751a2!important}
+@media(max-width:1040px){.mk-auth-story{padding:32px 31px}.mk-auth-main{padding:28px 26px 20px}.mk-auth-card{padding:29px 27px}.mk-auth-story-content h1{font-size:55px}}
+@media(max-width:760px){.mk-auth-shell{display:flex;flex-direction:column;min-height:100dvh}.mk-auth-story{min-height:240px;padding:20px 24px 24px}.mk-auth-story>img{object-position:65% 37%}.mk-auth-story-content{padding:35px 0 0}.mk-auth-story-content h1{font-size:42px;margin:10px 0 9px}.mk-auth-story-content h1 br{display:none}.mk-auth-story-line{font-size:10px}.mk-auth-story-content p{font-size:14px;max-width:300px}.mk-auth-story-credit{display:none}.mk-auth-brand{font-size:20px}.mk-auth-mark{width:29px;height:29px;flex-basis:29px;font-size:19px}.mk-auth-brand small{font-size:10px}.mk-auth-main{flex:1;padding:19px 17px 20px}.mk-auth-content{padding:22px 0}.mk-auth-card{max-width:465px;padding:25px 23px;border-radius:17px}.mk-auth-topline{font-size:11px}.mk-auth-preview h2,.mk-auth-existing :is(h1,h2){font-size:29px!important}.mk-auth-bottom{font-size:11px}}
+@media(max-width:380px){.mk-auth-topline>span{display:none}.mk-auth-story-content h1{font-size:35px}.mk-auth-card{padding:23px 18px}.mk-auth-form-brand{font-size:19px}}
